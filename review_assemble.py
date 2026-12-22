@@ -116,6 +116,17 @@ def compose(n, frame):
         out.text((205, 62), f"{subscriber_count(frame):,}", fill="#c6ffe7",
                  font=font(101), anchor="mm")
         place_texture(image, tile, display, (.045,.28,.955,.438))
+    if n == 18:
+        # Retain the result from the reveal when the phone comes back into view.
+        display = panel(18, "FULL", frame, "jax2")
+        tile = Image.new("RGBA", (450, 900), "#112c2c")
+        screen = ImageDraw.Draw(tile)
+        screen.rounded_rectangle((18, 34, 432, 866), 36, fill="#183738", outline="#73d5b5", width=5)
+        screen.ellipse((51, 65, 76, 90), fill="#9bffd7")
+        screen.text((94, 78), "LIVE STATS", "#aef2db", font=font(37), anchor="lm")
+        screen.text((225, 332), f"{subscriber_count(928):,}", "#c6ffe7", font=font(91), anchor="mm")
+        screen.text((225, 418), "Subscribers", "#aef2db", font=font(35), anchor="mm")
+        place_texture(image, tile, display, (0,0,1,1))
     return image
 
 
@@ -162,7 +173,7 @@ def main():
     report = {"width": W, "height": H, "fps": 30, "decoded_frames": int(decoded_counts[-1])}
     (OUTPUT / "probe.json").write_text(json.dumps(report, indent=2) + "\n")
     assert all(subscriber_count(f) < subscriber_count(f+1) for f in range(876,928))
-    for f in (0, 662, 676, 876, 888, 928):
+    for f in (0, 662, 676, 876, 888, 928, 999):
         n = next(n for n in range(1,19) if f < CUTS[n])
         compose(n,f).save(OUTPUT / f"proof-{f:04}.jpg", quality=95)
 
