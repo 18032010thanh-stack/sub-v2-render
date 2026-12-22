@@ -25,15 +25,22 @@ jobs:
           path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
           key: blender-ubuntu-x64-4.3.2-4da1c956
       - name: Install Blender and Python graphics
-        run: bash .github/install-blender.sh
+        run: |
+          if ! sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
+          fi
+          bash .github/install-blender.sh
+      - name: Install proof compositor dependencies
+        run: python3 -m pip install --target vendor-review 'Pillow==11.3.0' 'numpy==2.2.6'
       - name: Render and compose review frames
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
           LP_NUM_THREADS: "3"
         run: |
           blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- 0 928 --probe
-          PYTHONPATH=vendor python3 review_assemble.py --probe
-          PYTHONPATH=vendor python3 - <<'PY'
+          PYTHONPATH=vendor-review python3 review_assemble.py --probe
+          PYTHONPATH=vendor-review python3 - <<'PY'
           from PIL import Image
           with Image.open("build/review-output/proof-0634.jpg") as image:
               image.crop((0, 487, 540, 960)).save("build/review-output/waffle-thumbnail.png")
@@ -71,7 +78,12 @@ jobs:
           path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
           key: blender-ubuntu-x64-4.3.2-4da1c956
       - name: Install Blender and Python graphics
-        run: bash .github/install-blender.sh
+        run: |
+          if ! sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
+          fi
+          bash .github/install-blender.sh
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: subv2-preview-proof
