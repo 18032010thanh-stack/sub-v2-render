@@ -1,0 +1,100 @@
+name: Render Sub-V2 1080p
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      ranges: ${{ steps.plan.outputs.ranges }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-ubuntu-x64-4.3.2-4da1c956
+      - name: Install Blender 4.3.2 and FFmpeg
+        run: bash .github/install-blender.sh
+      - name: Verify project
+        run: blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P run_blender.py -- check
+      - name: Plan frame ranges
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+
+          frame_count = 1004
+          chunk_size = 20
+          ranges = [
+              {"first": first, "last": min(first + chunk_size, frame_count) - 1}
+              for first in range(0, frame_count, chunk_size)
+          ]
+          print("ranges=" + json.dumps(ranges, separators=(",", ":")))
+          PY
+
+  frames:
+    needs: check
+    name: Frames ${{ matrix.first }}–${{ matrix.last }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.check.outputs.ranges) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-ubuntu-x64-4.3.2-4da1c956
+      - name: Install Blender 4.3.2 and FFmpeg
+        run: bash .github/install-blender.sh
+      - name: Render frames
+        env:
+          FIRST_FRAME: ${{ matrix.first }}
+          LAST_FRAME: ${{ matrix.last }}
+        run: |
+          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P run_blender.py -- \
+            frames --width 1080 --samples 32 --device CPU --from-frame "$FIRST_FRAME" --to-frame "$LAST_FRAME"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: subv2-frames-${{ matrix.first }}
+          path: build/frames1080/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
+
+  assemble:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-ubuntu-x64-4.3.2-4da1c956
+      - name: Install Blender 4.3.2 and FFmpeg
+        run: bash .github/install-blender.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: subv2-frames-*
+          merge-multiple: true
+          path: build/frames1080/
+      - name: Assemble and verify MP4
+        run: |
+          test "$(find build/frames1080 -type f -name '*.png' | wc -l)" -eq 1515
+          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P run_blender.py -- assemble --width 1080
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: SUB_V2_1080x1920
+          path: output/SUB_V2_1080x1920.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

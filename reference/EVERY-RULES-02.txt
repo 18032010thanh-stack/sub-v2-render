@@ -1,0 +1,264 @@
+BẢN ĐÃ DUYỆT · 18 CẢNH · 54 QUY TẮC
+Thông số đã cập nhật theo yêu cầu mới nhất. Xem thử 540 × 960, xuất bản cuối bằng Blender ở 1080 × 1920. Phần bên dưới lưu nguyên nội dung bản đã duyệt.
+
+TỪ 0 ĐẾN MỘT TRIỆU SUB  /  BẢN DUYỆT 02  /  NHIỀU CHỦ ĐỀ TRONG MỘT VIDEO
+Quy tắc kể chuyện, đối chiếu video gốc và kịch bản đề nghị chốt
+Trạng thái · Chờ bạn duyệt. Chưa dựng MP4 mới, chưa thay ảnh kênh.
+
+NGUỒN VÀ PHẠM VI
+Video bạn gửi · When they laugh at Noob for still having 0 subs · EdpdK2ylPbA.
+Hình dọc 1080 × 1920, 30 hình/giây, 1.004 khung hình đánh số 0–1003.
+Hình kết thúc ở 33,467 giây. Tệp dài 33,530 giây do đuôi âm thanh.
+Các mốc dưới đây tính bằng giây, làm tròn đến 0,001. Khung cuối mỗi đoạn được tính vào đoạn đó.
+Phần I và II ghi những gì thấy trong MP4. Phần III–V là quy tắc và lựa chọn cho tập mới để bạn duyệt.
+Đã kiểm tra ZIP trên Google Drive · town-story-engine-main.zip · 141.911.885 byte · 1.332 mục. Nguồn https://drive.google.com/file/d/1clzttBALaotp5bQTG9sSIkbsWbr3zbGQ/view
+Đã đối chiếu tài liệu, danh mục và mã. Phần VI ghi riêng quy tắc có sẵn, phần cần bổ sung và những điều chỉnh theo video của bạn. Chưa chạy engine.
+
+ĐIỂM CẦN DUYỆT TRƯỚC
+• Chủ đề mặc định là làm kênh từ 0 sub, bị bạn bè cười, kiên trì tập và được công nhận.
+• Giữ ba nhân vật, nhịp thời gian, bảy cặp cảnh song song, số liệu Studio và cú lật cuối như bản gốc.
+• Sáu chủ đề độc lập trong cùng một Short. Ăn chua, ném bóng bàn, ảo thuật, xếp cốc tốc độ, lật chai và tung bánh. Cặp thứ bảy là đăng thành phẩm.
+• Ba tên kênh đề xuất là Tí, Mây và Bắp. Dùng ba nhân vật có sẵn trong ZIP là jax, zoe và theo.
+• Không tạo nhân vật 3D mới. Tạo dáng và chuyển động cho nhân vật có sẵn theo tài liệu của dự án.
+• Duyệt xong sẽ dùng đúng phân cảnh ở phần IV. Không tự viết lại kịch bản khi sản xuất.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+I   VIDEO GỐC  /  NHỊP CẮT VÀ CỬ CHỈ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A   HÀNH LANG TRƯỜNG HỌC  /  TOÀN MÀN HÌNH
+
+01   0,000–1,700   F000–050
+Chính diện, tủ đồ hai phía hút mắt về giữa. Nhân vật áo xanh dương ôm điện thoại trước ngực. Mắt long lanh, miệng trễ xuống, cúi nhìn rồi quay về phía bạn. Trang Studio đã có hai video dù tổng sub là 0. Dòng “POV: They laugh at your 0 subs” nằm phía trên.
+
+02   1,700–2,867   F051–085
+Cắt sang hai bạn đứng sát nhau. Tóc hồng, áo vàng ở trái. Mũ đỏ, áo xanh lá ở phải. Cả hai giơ điện thoại về phía người xem, cười nhắm mắt. Hai con số 100 và 1,000 cùng hiện trong một khung.
+
+03   2,867–4,400   F086–131
+Lùi ra thấy cả ba. Nhân vật chính bên trái hạ đầu, hai bạn bên phải vẫn giơ máy. Khán giả thấy đủ ba mức sub và ai cười ai. Đây là cảnh so sánh trực tiếp.
+
+04   4,400–6,467   F132–193
+Nhân vật chính chiếm tiền cảnh. Hai bạn quay lưng ở phía sau. Vẻ mặt chuyển từ buồn sang bình tĩnh, mắt quyết tâm, tay đưa ngang ngực. Dòng POV còn đến hết cảnh. Không cần thoại tự hứa.
+
+B   CHIA ĐÔI THEO CHIỀU NGANG  /  17,033 GIÂY LIÊN TỤC
+
+F194–704 có 511 khung, gần 51% thời lượng hình. Cả hai nửa chuyển động cùng lúc. Cả hai đổi cảnh cùng nhịp. Mỗi nửa gần vuông, rộng 1.080 px và cao khoảng 960 px. Vạch phân cách trắng nằm ở giữa, khoảng 12 px tại y = 954–965. Sáu cặp đầu dài 2,47–2,50 giây. Cặp cuối dài 2,10 giây.
+
+05   6,467–8,967   F194–268   /   CHƠI GAME ↔ QUAY THỬ THÁCH MÌ
+TRÊN · Đêm, hai bạn ngồi sát nhau cầm tay chơi. Bạn mũ đỏ đứng bật lên mừng thắng, bạn tóc hồng cúi xuống rồi ngạc nhiên.
+DƯỚI · Bếp tường gạch, tô mì, ớt, hộp FIRE NOODLE. Máy quay ở mép bàn đang ghi. Nhân vật ăn, mặt đỏ, hiệu ứng lửa bật ra. Hai phản ứng lớn xảy ra gần nhau.
+
+06   8,967–11,433   F269–342   /   NGỦ TIẾP ↔ NÉM TRÚNG ĐÍCH
+TRÊN · Phòng ngủ có trăng, giường, đèn và đồng hồ đỏ. Bạn tóc hồng vươn tay chạm đồng hồ rồi nằm xuống. Bạn kia cũng ngủ. Chữ Zzz xuất hiện.
+DƯỚI · Nhiều vật tròn màu cam nằm vương khắp bếp. Nhân vật ném về chiếc ống bên phải. Dấu lóe báo trúng, hai tay đưa lên đầu. Những vật rơi trước đó cho thấy đã thử nhiều lần.
+
+07   11,433–13,933   F343–417   /   NGỒI XEM ĐIỆN THOẠI ↔ QUAY MÀN PHÁ VÁN
+TRÊN · Ban ngày, hai bạn ngồi trên ghế dưới cây, chụm lại xem chung điện thoại rồi ngả người cười, chân đung đưa.
+DƯỚI · Nhân vật đeo băng đỏ, hai gối đỡ và tấm ván ở giữa. Cúi xuống, ván gãy, mảnh bật ra. Nhân vật ngẩng lên, đưa tay lên đầu. Đây là chi tiết quan sát ở bản gốc. Bản mới dùng đạo cụ khác.
+
+08   13,933–16,400   F418–491   /   KHOE KÊNH ↔ THỬ THÁCH TÍNH GIỜ
+TRÊN · Nền tường gạch đỏ ngoài trời. Nhiều nhân vật nhỏ đứng quanh. Bạn mũ đỏ đưa điện thoại 1,000 sub lên cao. Đám đông hướng về hai bạn.
+DƯỚI · Máy quay ở góc trái. Vật hình trụ xanh trên bàn, màn hình tính giờ bên phải. Đồng hồ chạy từ 00:00.00 đến 00:00.66, vật tách đôi, nhân vật giơ tay. Điểm đối lập là thành tích đang khoe ở trên và kỹ năng đang tập ở dưới.
+
+09   16,400–18,900   F492–566   /   BẬP BÊNH ↔ LẬT CHAI LẦN 47
+TRÊN · Sân chơi, bập bênh đỏ chân xanh, hai bạn thay nhau lên xuống.
+DƯỚI · Chai nằm lăn ở mép bàn, bảng TRY 47 giữ nguyên. Chai xoay rồi đứng thẳng. Nhân vật cười, giơ tay. Con số 47 là số lần thử một động tác, không phải số sub hay thứ tự video.
+
+10   18,900–21,400   F567–641   /   QUAY MỘT CHÚT RỒI NGÁP ↔ SỰ CỐ VẪN ĐƯỢC GHI LẠI
+TRÊN · Trở lại phòng ngủ ban đêm. Bạn áo xanh lá đứng sát máy quay có chân, chạm máy, đưa hai tay lên mặt ngáp rồi quay về giường. Bạn tóc hồng ở gần giường. Đây là nhịp cho thấy bạn ấy cũng bắt tay làm nhưng chỉ một lát.
+DƯỚI · Nhân vật chính đội mũ đầu bếp. Cá quẫy trong chậu xanh, nhảy lên che mặt rồi lao về ống kính. Máy quay nhỏ vẫn ở tiền cảnh. Kết bằng cú bất ngờ, không có cảnh bỏ cuộc.
+
+11   21,400–23,500   F642–704   /   NGỦ HẲN ↔ ĐĂNG XONG
+TRÊN · Bạn áo xanh lá nhảy lên giường, nằm xuống, chăn che người, Zzz xuất hiện. Bạn tóc hồng tựa cạnh giường.
+DƯỚI · Góc qua vai nhìn máy tính. Hình thu nhỏ đúng cảnh cá và chậu xanh vừa quay. Nút UPLOAD đỏ đổi thành UPLOADED! xanh ở F663, khoảng 22,100 giây. Thanh tiến độ đầy. Nhân vật quay về phía người xem.
+CHI TIẾT CẦN GIỮ · Khi phía trên đã hết hoạt động, phía dưới mới hoàn thành công việc. Cảnh 10 và 11 tạo thành một hành động liên tục, không gộp thành một ảnh ngủ.
+
+C   TRỞ LẠI HÀNH LANG  /  TOÀN MÀN HÌNH
+
+12   23,500–24,833   F705–744
+Hai bạn đi về phía máy, giơ điện thoại như cảnh 02. Vẫn đúng người, đúng phía. Tóc hồng từ 100 lên 170. Mũ đỏ từ 1,000 lên 1,204. Họ cũng tiến bộ và vẫn tin mình đang dẫn trước.
+
+13   24,833–26,733   F745–801
+Góc sau lưng nhân vật chính. Điện thoại ở thấp sau hông, tay che một phần. Người xem thấy vòng 0%, hai bạn trước mặt không thấy kết quả. Họ lại giơ thành tích, tiến sát và cười. Kết quả thật vẫn được giấu.
+
+14   26,733–27,800   F802–833
+Máy lao nhanh vào điện thoại, có nhòe chuyển động. Logo Studio, avatar và tên kênh ở trên vòng đỏ. F810 là 0%, F817 là 50%, F824 là 84%, F833 là 99%. Vòng chậm dần. Không xuất hiện một chuỗi các mốc sub trung gian.
+
+15   27,800–29,200   F834–875
+Giữ 99%, nền tối đi. Nút SUBSCRIBE đỏ, biểu tượng bàn tay, mũi tên và thanh nhỏ xuất hiện. Các bình luận động viên bay vào từ nhiều hướng rồi rút bớt. Đây là lớp kêu gọi người xem tham gia. Việc tải video đã xong từ cảnh 11.
+
+16   29,200–30,967   F876–928
+Đổi phía nhìn. Nhân vật chính mỉm cười, đưa máy ra trước. Chữ đỏ 1,000,000 phóng lớn trong chớp mắt, lửa ở hai rìa. Hiệu ứng rút đi để lộ trang Studio rõ ràng. Ở F920 có thể đọc đủ tên, tổng sub, lượt xem và giờ xem. Khuôn mặt vẫn ló bên phải.
+
+17   30,967–32,033   F929–960
+Hai bạn ở đúng vị trí cũ. Mắt mở to, miệng chữ O, tay khựng lại. Điện thoại rơi khỏi tay xuống hai bên khung. Không cần dòng chữ giải thích họ bất ngờ.
+
+18   32,033–33,467   F961–1003
+Góc rộng nhìn dọc hành lang. Hai bạn chạy về phía máy, tách sang hai mép, để lộ nhân vật chính đứng yên ở giữa phía sau, vẫn cầm điện thoại. Bố cục cho thấy vị thế đã đảo ngược. Dừng ở hành động, không có màn hình kết riêng.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+II   HỒ SƠ MÀN HÌNH  /  ẢNH CHỤP TRÍCH TỪ VIDEO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Số liệu theo thứ tự Tổng số người đăng ký | Views | Watch time (hours)
+Kênh gốc             Lần đầu                         Lúc trở lại hoặc công bố
+Bloxtory             0       | 3    | 0.1             1,000,000 | 89.4M | 4.1M
+Pinky                100     | 1.2K | 41.3            170       | 1.9K  | 66.0
+RedCap               1,000   | 8.4K | 310.5           1,204     | 9.1K  | 342.8
+
+Ảnh 01–05 · F000, F073, F741. Ảnh 06–07 · F660, F687 trên máy tính.
+Ảnh 08–11 · F810, F817, F824, F833. Ảnh 12 · F855. Ảnh 13 · F920.
+Đây là ảnh chụp nguyên trạng từ MP4, gồm cả góc nghiêng, viền máy và tay che. Không xác minh được giao diện trong phim là ảnh chụp ứng dụng thật hay mô phỏng. Dùng chính hình trong phim làm chuẩn thị giác.
+
+QUY TẮC DỰNG LẠI TỪ ẢNH
+01. Tách vùng màn hình theo bốn góc, giữ ảnh gốc để so. Dùng ảnh 13 làm chuẩn chi tiết lớn và ảnh 01 làm chuẩn trạng thái ban đầu. Không thay bằng bảng nền trắng có mỗi dòng 0 SUB.
+02. Phần nào đã nhìn rõ thì giữ nguyên. Phần bị tay che chỉ phục hồi khi cần cho góc mới, đối chiếu thêm khung khác. Không kéo giãn cả ảnh cắt có bàn tay lên điện thoại mới.
+03. Chỉ thay ba nhóm nội dung đã được yêu cầu, gồm tên kênh, avatar và các video đã đăng. Video đã đăng gồm thumbnail và tựa. Ở trang upload, thay hình xem trước tương ứng. Giữ nguyên chỉ số của từng trạng thái như bảng trên.
+04. Giữ thanh trạng thái 7:37, 58%, dấu YouTube và Studio, cụm biểu tượng góc phải, nền kem, khoảng trắng, độ đậm chữ, lề, bo góc và thanh điều hướng như ảnh. Giữ cách viết 1,000,000 khi lên màn hình.
+05. Tên và ảnh đại diện ở đầu trang, góc phải, trang tải video và màn hình phần trăm phải khớp cùng người. Avatar phải nhận ra được khi thu nhỏ.
+06. Số lớn có dòng Total subscribers bên dưới. Tiếp theo là Channel analytics, Last 28 days, hai thẻ Views và Watch time (hours), mục Latest published content, thumbnail dọc, tiêu đề, tuổi video, hàng tương tác và thanh điều hướng dưới cùng.
+07. Cả đầu và cuối đều có hai thẻ video của nhân vật chính. Mỗi bạn có một thẻ. Giữ nguyên các dòng phụ theo ảnh. Không đổi 0 sub thành 0 video. Không tự thêm nút đăng ký vào trang Studio bình thường.
+08. Giao diện tải video trên máy tính, trang Studio trên điện thoại và vòng đỏ chờ tiết lộ là ba hình khác nhau. Nút SUBSCRIBE, bình luận và bàn tay là lớp hiệu ứng bên ngoài giao diện.
+09. Ghép màn hình theo góc, chuyển động và cỡ máy của từng cảnh. Tay nhân vật mới che đúng viền. Không che tổng sub. Không để nền hành lang hoặc tay nhân vật gốc dính vào ảnh ghép.
+10. Giữ màu và độ tương phản khi thu nhỏ. Kiểm tra bằng cách dừng ở hai cảnh đối chiếu và cảnh công bố. Sau hiệu ứng phải có đoạn sạch để đọc được cả số và nhãn.
+11. Các số liệu là đạo cụ kể chuyện trong phim. Không trình bày chúng như số liệu đã xác minh của một kênh thật.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+III   QUY TẮC CHUNG CHO THỂ LOẠI SUB VÀ NỖ LỰC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+KỂ CHUYỆN
+12. Mở ngay bằng điều gây tổn thương. Người đã làm video nhưng vẫn có 0 người đăng ký dễ khiến khán giả hiểu vì sao nhân vật buồn.
+13. Một nhân vật chính, hai người bạn. Cho khán giả nhận diện ba người qua màu, tóc hoặc phụ kiện, vị trí và avatar. Không đổi vai giữa chừng.
+14. Cho xem từng phía trước, sau đó đặt cả ba vào chung một khung. Số liệu phải củng cố hành động khoe và cúi mặt.
+15. Quyết tâm thể hiện bằng ánh mắt, tư thế và một động tác tay. Không chèn một đoạn diễn thuyết.
+16. Hai bạn có đời sống riêng, có lần thử làm nội dung và có tăng sub. Họ dễ bỏ dở. Nhân vật chính có thất bại, có niềm vui nhỏ và hoàn thành việc đăng.
+17. Cho thấy công sức bằng dấu vết cụ thể như vật rơi, lần thử, đồng hồ, dụng cụ chỉnh lại, góc máy và video đã đăng. Không chỉ báo thời gian trôi qua bằng chữ.
+18. Mỗi thử thách phải có động tác, hậu quả nhìn thấy được và một phản ứng. Có ít nhất một lần chỉnh cách làm trước khi thành công.
+19. Khán giả được thấy kỹ năng tiến bộ trước khi biết tổng sub. Không dựng bảng tăng 0 → 1 → 10 → 1K. Nhịp tò mò dựa vào việc giấu kết quả.
+20. Trở lại đúng nơi mở đầu, lặp bố cục khoe máy, lật lại quan hệ giữa ba người rồi kết bằng phản ứng.
+
+BỐI CẢNH VÀ HAI NỬA MÀN HÌNH
+21. Mở và kết dùng cùng một hành lang. Ở giữa có phòng chơi kiêm phòng ngủ, ghế công viên, góc tường có nhóm bạn, sân chơi, bàn quay và góc máy tính.
+22. Thay đổi địa điểm phải có dấu hiệu rõ như cửa sổ trăng, cây, ghế, tường, trò chơi, bàn làm và màn hình. Đổi đạo cụ trong cùng phòng là đổi tình huống, không tính thành địa điểm mới.
+23. Mỗi lần chuyển nửa dưới ở cảnh 05–10 phải đổi chủ đề, mục tiêu, đạo cụ chính và kết quả. Giữ nhận diện Tí, máy quay và đèn REC. Đổi giữa gian ăn, góc quay, bàn thi tốc độ và bếp. Không chia một bài tập thành sáu công đoạn.
+24. Chia ngang suốt cả bảy cặp. Hai bạn luôn ở trên, nhân vật chính luôn ở dưới. Không dựng luân phiên từng cảnh toàn màn hình trong đoạn này.
+25. Hai nửa cùng bắt đầu, cùng cắt, cùng tiến triển nhưng không bắt buộc hai hành động phải giống nhau. Nếu trên đang ngủ thì chuyển động quan trọng ở dưới được ưu tiên.
+26. Phía trên là chơi → ngủ → đi chơi → khoe → chơi tiếp → quay ngắn rồi ngáp → ngủ. Phía dưới là sáu màn trình diễn độc lập → đăng video. Từng màn có thể hiểu ngay khi xem riêng.
+27. Dùng đêm, ngày rồi lại đêm ở phía trên. Giữ nguồn sáng bàn làm việc phía dưới. Không tự gán DAY 1 hay DAY 30 khi phim không cho biết số ngày.
+28. Máy quay chân đỡ, chấm đỏ và màn hình xem trước làm rõ nhân vật đang tạo video. Nội dung trên máy phải khớp vật đang quay. Không để máy nằm chắn điểm đáng xem.
+29. Trong từng thử thách, để lại dấu vết các lần thử như bóng rơi hay chai nằm. Đến thử thách khác thì dọn đạo cụ cũ. Giữ cùng ảnh tung bánh từ cảnh 10 sang trang đăng và thẻ mới nhất cuối phim.
+30. Hai nhịp cuối cố ý đối lập. Người bạn làm một chút rồi ngáp, rời máy, lên giường. Nhân vật chính xử lý sự cố, hoàn thành video, bấm đăng và đợi xác nhận.
+31. Giữ đường chia cố định, tránh đầu, tay hay đạo cụ vượt qua nửa còn lại. Không để nhãn, phụ đề hoặc hiệu ứng che mặt và máy quay.
+
+CHỮ, ÂM THANH, CÔNG BỐ VÀ XUẤT BẢN
+32. Một dòng POV tiếng Anh ngắn ở đầu, chữ trắng viền đen. Gỡ khi bắt đầu chia đôi. Phần sau kể bằng nét mặt, biểu tượng, con số và giao diện. Không có phụ đề thoại chạy liên tục.
+33. Giữ chữ chức năng ngắn như REC, Zzz, TRY 47, UPLOAD, UPLOADED!, SUBSCRIBE. Số lần thử, thời gian, phần trăm và số sub phải phân biệt được ngay.
+34. Nhịp âm thanh đề xuất bám vào hành động. Nút tay chơi, đồng hồ, tiếng vật chạm, máy ghi, cú nhấp đăng. Hai nửa không cùng phát hai tiếng lớn cạnh tranh nhau.
+35. Hạ nền khi chờ 99%, đẩy nhạc và hiệu ứng khi lộ 1,000,000. Mức trung bình đo trên đoạn CTA gốc khoảng −21 dBFS, đoạn công bố khoảng −10,5 dBFS. Đây là quan sát về độ tương phản, không phải thông số bắt buộc để master.
+36. Không thêm giọng kể giải thích. Nhạc và tiếng động mới dùng nguồn được phép sử dụng. Khi tắt âm vẫn hiểu ai làm, ai nghỉ, ai đăng và ai bất ngờ.
+37. Đến 99% mới làm nổi nút kêu gọi. Giữ bình luận ngắn, hiện nhanh và biến mất trước lúc công bố. Không gắn nút này thường trực.
+38. Tách cảnh công bố thành ba nhịp ngắn gồm con số bật ra, hiệu ứng rìa rồi điện thoại rõ. Không giữ một tiêu đề khổng lồ che màn hình đến hết.
+39. Chừa đủ cảnh sau đỉnh điểm cho điện thoại rơi và hai bạn chạy ra. Không thêm đoạn xin lỗi, trao cúp, bài học bằng chữ hay màn đen kêu gọi lần hai.
+40. Xuất dự kiến MP4 H.264, dọc 9:16, 1080 × 1920, 30 fps, âm thanh AAC. Dùng cùng độ dài hình 1.004 khung. Không nhúng watermark của video tham chiếu vào cảnh mới.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IV   KỊCH BẢN MỚI ĐỂ DUYỆT  /  SÁU THỬ THÁCH, MỘT TRIỆU SUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ý chính · Tí đã đăng hai video nhưng vẫn có 0 sub. Bị cười, Tí tiếp tục thử nhiều loại nội dung. Có lần làm hỏng, có lần làm được sau hàng chục lượt. Khi Bắp vừa quay vài giây đã đi ngủ, Tí tận dụng chính cú tung bánh hỏng làm ảnh bìa cho video tổng hợp sáu thử thách. Chỉ đến khi cả ba gặp lại, khán giả mới biết kênh đã đạt một triệu sub.
+
+TÊN, AVATAR VÀ THẺ VIDEO
+Tí   · Thay Bloxtory. Dùng jax, tóc vàng và áo xanh dương. Avatar cắt cận mặt từ chính nhân vật này.
+Mây  · Thay Pinky. Dùng zoe, tóc hồng hai búi và áo hồng. Đứng bên trái khi hai bạn cùng khoe máy.
+Bắp  · Thay RedCap. Dùng theo, tóc sẫm và áo xanh lá. Đứng bên phải, là người thử quay rồi ngủ.
+Tí đầu phim  · “My first trick shot” [Tí cạnh chiếc cốc đỏ] và “Cookie challenge” [Tí cầm bánh quy].
+Tí cuối phim · “6 challenges, 1 epic fail” [Tí há miệng nhìn bánh bay sát ống kính] và “My first trick shot” [khớp ảnh đầu phim].
+Mây cả hai lần · “A day at the park” [ghế dưới cây]. Bắp cả hai lần · “Game night” [tay chơi trong phòng].
+Các tiêu đề trên là phần nội dung thay trong ảnh, không phải chữ viết đè ngoài màn hình. Tất cả các số của phần II giữ nguyên.
+
+01   0,000–1,700  ·  Hành lang. Từ khung đầu, Tí đang bước hụt một nhịp và giật điện thoại lên ngực. Máy quay tiến sát số 0 dưới tên Tí, vẫn thấy hai video, rồi bắt nét mắt Tí nhìn sang. Dòng “POV: They laugh at your 0 subs”.
+02   1,700–2,867  ·  Mây bên trái, Bắp bên phải cười và giơ máy lên. Ngón tay tránh che 100 và 1,000.
+03   2,867–4,400  ·  Góc rộng đủ ba người. Mây nghiêng màn hình về Tí, Bắp giơ cao hơn. Tí hạ vai, mắt nhìn xuống hai video của mình.
+04   4,400–6,467  ·  Cận Tí. Hai bạn quay lưng. Tí hạ điện thoại, ngẩng đầu, ánh mắt dứt khoát, đưa tay ngang ngực. Cắt theo tay tới động tác bật REC ở góc bàn ăn.
+
+05   6,467–8,967  ·  Ăn chanh mà không nhăn mặt
+TRÊN · Phòng ngủ, Mây và Bắp chơi đua xe. Bắp bật dậy ăn mừng, Mây nhìn tay chơi.
+DƯỚI · Bàn ăn dưới đèn bếp. Trước máy quay, Tí tự tin cắn một miếng chanh vàng. Hai mắt nhắm tịt, má hóp lại. Bắp giơ tay thắng game đúng lúc Tí thua thử thách và với lấy cốc nước.
+
+06   8,967–11,433  ·  Ném bóng bàn nảy vào cốc
+TRÊN · Đồng hồ reo, Mây thò tay tắt rồi rúc vào chăn. Bắp ngủ cạnh giường. Zzz.
+DƯỚI · Góc ngang dọc chiếc bàn dài. Bóng nằm đầy sàn. Quả đầu văng khỏi miệng cốc đỏ. Tí đổi điểm nảy gần lại, quả sau bật vào cốc. Tiếng bóng lọt cốc trùng lúc đồng hồ phía trên tắt.
+
+07   11,433–13,933  ·  Ảo thuật biến mất
+TRÊN · Ban ngày trên ghế công viên. Hai bạn cùng xem điện thoại và bật cười.
+DƯỚI · Góc quay có rèm tím. Tí cho bánh quy vào chiếc mũ đen, phủ khăn và giật khăn ra. Mũ rỗng. Tí cúi chào, chiếc bánh giấu trên tóc rơi xuống trán. Hai bạn ở công viên bật cười đúng nhịp.
+
+08   13,933–16,400  ·  Xếp cốc tính giờ
+TRÊN · Bên tường có tranh vẽ, nhóm bạn nhỏ vây quanh. Bắp giơ máy khoe trang Studio 1,000 sub. Mây đứng cạnh, cả nhóm ngước nhìn.
+DƯỚI · Trên thảm thi đấu, Tí bấm đồng hồ rồi xếp sáu cốc thành tháp 3–2–1. Cốc trên cùng chao nhẹ. Tí kịp đỡ và chạm tay dừng giờ ở 00:01.86. Bắp khoe số sub ở trên, Tí nhìn thời gian vừa đạt ở dưới.
+
+09   16,400–18,900  ·  Lật chai lần thứ 47
+TRÊN · Mây và Bắp chơi bập bênh, đổi bên cao thấp hai lần.
+DƯỚI · Góc thấp sát mặt bàn. Hai chai nằm nghiêng, bảng TRY 47 bên phải. Tí hất chai nước xanh. Chai xoay một vòng khi bập bênh đổi chiều, chạm đáy, lắc nhẹ rồi đứng vững. Giữ một nhịp để thấy thành công trước khi Tí giơ tay.
+
+10   18,900–21,400  ·  Tung bánh kếp
+TRÊN · Đêm, Bắp đứng trước máy quay, vẫy tay một lần, nhìn màn hình, ngáp, tắt máy rồi quay về giường. Mây ngồi tựa ở đầu giường.
+DƯỚI · Ở góc bếp, Tí đeo găng, hất chiếc bánh kếp vàng khỏi chảo. Bánh xoay, bay quá tay, lao về ống kính. Giữ khoảnh khắc còn thấy mặt Tí há hốc đằng sau bánh, rồi bánh che kín nửa dưới. Dùng khung ngay trước lúc bị che làm ảnh bìa.
+
+11   21,400–23,500  ·  Hoàn thành
+TRÊN · Bắp nhảy lên giường, trùm chăn rồi ngủ. Zzz giữ đến hết cảnh.
+DƯỚI · Qua vai Tí nhìn máy tính. Trang upload hiện đúng ảnh bìa bánh kếp của cảnh 10. Tí bấm UPLOAD cho video tổng hợp. Nút chuyển xanh UPLOADED! tại F663 theo mốc gốc, thanh đầy. Tí quay lại nhìn. Hai nửa kết thúc cùng lúc.
+
+12   23,500–24,833  ·  Trở lại hành lang. Mây 170, Bắp 1,204. Góc và phía đứng lặp cảnh 02.
+13   24,833–26,733  ·  Qua lưng Tí, máy giấu sau hông hiện vòng 0%. Mây và Bắp bước tới, cười, giơ điện thoại lên lần nữa.
+14   26,733–27,800  ·  Lao vào màn hình. Avatar và tên Tí nằm trên vòng đỏ. Dùng đúng nhịp tăng ở phần I, dừng tại 99%.
+15   27,800–29,200  ·  Nền hạ sáng, nút đỏ và bàn tay hiện. Bình luận “I subbed!”, “That pancake!”, “47 tries!” bay quanh viền rồi rút đi. Vòng 99% vẫn đọc được.
+16   29,200–30,967  ·  Tí xoay máy, cười. Số 1,000,000 bật ra. Hiệu ứng sáng hai rìa rút nhanh, cho đọc Studio với 89.4M, 4.1M và thumbnail bánh kếp. Giữ nguyên giao diện ảnh 13.
+17   30,967–32,033  ·  Mây và Bắp mở to mắt, buông rơi điện thoại, đứng khựng lại.
+18   32,033–33,467  ·  Hai bạn chạy tách sang hai mép. Tí đứng giữa phía sau, cầm điện thoại như khung mở đầu, lần này mỉm cười. Hết.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+V   ĐIỀU SẼ KHÁC VÀ ĐIỀU KHÔNG TỰ ĐỔI SAU DUYỆT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GIỮ · Cách đặt 0 sub trong Studio, so sánh ba kênh, nhiều bối cảnh, bảy cặp hình đồng thời, một bạn thử quay rồi ngủ, nhân vật chính làm tới lúc đăng, điện thoại giấu sau lưng, chờ 99%, CTA, một triệu, phản ứng và chạy.
+ĐỔI · Nhân vật, tên, avatar, tiêu đề và hình thu nhỏ. Mì cay thành chanh chua. Ném vật màu cam thành bóng bàn nảy vào cốc. Phá ván thành trò ảo thuật. Thử thách cắt tính giờ thành xếp cốc. Giữ lật chai lần 47 vì đó là bằng chứng rõ nhất của sự kiên trì. Cá nhảy vào máy thành bánh kếp bay vào ống kính.
+KHÔNG DÙNG · Nhân vật 3D tự tạo, sân bóng rổ, kết 1 sub, màn nền trống chỉ ghi 0 SUB, nhảy số sub liên tục, cảnh luân phiên thay cho chia đôi, nhạc hoặc khung phim gốc làm nền cho tập mới.
+SAU KHI DUYỆT · Giữ nguyên 18 cảnh, mốc thời gian, bảy cặp trên/dưới, ba hồ sơ kênh và kết thúc. Chỉ xử lý kỹ thuật như khớp góc màn hình, căn chuyển động, mức nhạc và sửa lỗi hiển thị. Nếu tài nguyên ZIP thiếu đến mức phải đổi hành động hay bối cảnh sẽ báo đúng chỗ vướng trước khi thay đổi.
+
+KIỂM TRA KHI XUẤT
+□ Xem không tiếng vẫn hiểu ba nhân vật và lý do Tí nỗ lực.
+□ So ảnh Studio đầu và cuối với ảnh trích nguồn. Không thiếu avatar nhỏ, nhãn hay video cũ.
+□ Cả bảy cặp hoạt động đồng thời, đúng bên, đúng nhịp cắt, đặc biệt cặp 10 và 11.
+□ Sáu chủ đề nhận ra ngay khi tắt tiếng. Hình máy REC khớp từng thử thách. Cùng ảnh bánh kếp xuất hiện trên máy tính và trang cuối.
+□ Không lộ tổng sub của Tí trước F876. Không nhầm vòng 99% với thanh upload.
+□ Phản ứng và kết thúc đủ thời lượng. Không có phần dựng 3D trước đó trong thành phẩm.
+□ Xem lại toàn bộ MP4 sau mã hóa, kiểm tra chữ, âm thanh, thời lượng, độ phân giải và khung cuối.
+
+VI   ĐỐI CHIẾU TOWN STORY ENGINE VỚI TẬP NÀY
+NGUỒN VÀ NHÂN VẬT
+• README.md, CHARACTERS.md, assets/cast_lineup.jpg và assets/avatars_classic/ cho thấy có 33 nhân vật dựng sẵn. Đã kiểm tra thư mục và ảnh của jax, zoe, theo. Ba tên kênh Việt chỉ thay trên giao diện. Giữ nguyên tóc, quần áo và tỉ lệ nhân vật có sẵn.
+• Tệp tham khảo viết kịch bản trong .claude/skills/town-story-scripts và examples/demo mô tả dạng “In this town…” có quy luật giả tưởng. Tập này giữ chủ đề SUB và nỗ lực theo video người dùng. Không tự thêm luật thị trấn, phản diện, lời giáo huấn hay lời kể mở đầu.
+• README.md quy định giấy phép MIT cho mã và tài liệu. Tài nguyên bên thứ ba có điều kiện sử dụng riêng. Kiểm tra assets/sfx/LICENSES.md và assets/textures/LICENSES.md khi chọn tài nguyên.
+
+QUY TẮC ÁP DỤNG TỪ TÀI LIỆU VÀ MÃ
+41. bounce/STORY_PIPELINE.md, mục 0b–0c · Chuyển động mạnh từ khung đầu, hành động bám đúng chủ đề. Xem dải 12 khung đầu, đặc biệt sáu khung đầu. Kiểm tra chuyển động giây đầu theo bộ kiểm HOOK. Bố trí Tí đang bước tới và đưa máy vào cận cảnh, tránh mở bằng cảnh toàn đứng yên.
+42. Mục 0 và 3 · Cắt thẳng, mỗi góc tối đa 3 giây. Chỉ dùng tiếng chuyển cảnh khi đổi nơi. Diễn ở đúng nơi cần có, cầm và sử dụng đúng đạo cụ. Nền công cộng có người qua lại, nhóm phụ không che máy hay lặp avatar chính. Phòng riêng ban đêm có thể vắng.
+43. bounce/STYLE.md và BOUNCE_ANIMATION_GUIDE.md · Tạo dáng nhanh có độ nảy rồi dừng. Gương mặt đi trước thân khoảng một khung, sau đó đầu và tay lệch nhịp. Đổi dáng khoảng 1,5–3 khung theo thước đo 30 fps, vượt nhẹ đích rồi ổn định 3–6 khung. Tránh cho mọi khớp giật cùng lúc.
+44. Chân chạm đúng sàn, bước theo quãng đường, vật chạm bàn đúng khung có âm thanh. Nhân vật có nhịp thở khi ngồi hoặc ngủ. Khi đứng dậy, tay, thân và đầu đổi dáng có độ trễ. Không xuyên tường hoặc tự xuất hiện giữa cú máy.
+45. Camera tiến nhanh rồi giảm tốc và trôi nhẹ. Dồn góc cận vào ánh mắt, vật chạm và con số. Máy quay không nảy theo nhân vật. Xét kích thước riêng từng nửa màn hình, tư thế nằm/ngồi và khoảng trống cho chữ. Giữ rõ mặt trong cảnh tối.
+46. Dùng đạo cụ có hình dạng nhận ra được. Kiểm tra mô hình trong cảnh trước khi dùng, tránh thay vật được gọi tên bằng một hộp màu. Chỉnh màu vivid cho cảnh trước khi ghép ảnh Studio để chữ và nền điện thoại đúng mẫu.
+47. Nhạc không lời, tiếng động theo mặt sàn và vật va chạm, hạn chế âm nền ù kéo dài. Kiểm tra độ lớn toàn phim quanh −14 LUFS theo hướng dẫn phối âm. Mốc giảm nhạc 21 dB dưới giọng chỉ dùng ở bản có thuyết minh.
+48. Kiểm tra hình và va chạm theo STORY_PIPELINE mục 5. PICTURE/PROP là thiếu vật hoặc hành động. BACK/BLOCK là quay lưng hoặc che chủ thể. INSIDE là máy lọt vào vật. EDGE/TINY là sát mép hoặc quá nhỏ. CLIP là xuyên nhau. Kiểm tra ảnh từng cảnh sau khi ghép hai nửa và kiểm tra luồng hình, tiếng, thời lượng bằng ffprobe.
+
+NHỮNG ĐIỂM CẦN LÀM RIÊNG KHI SẢN XUẤT
+49. Có sẵn school_hall, bedroom, park, playground, dining_room. Dùng playground với ánh sáng ban ngày. Có tay chơi, máy chơi game, máy ảnh, điện thoại, bánh quy, găng bếp và động tác ngồi, ngủ, cầm, ăn. Bổ sung phông ảo thuật, góc bếp và bàn máy tính. Cần kiểm tra hoặc bổ sung chanh, bóng bàn, cốc thi đấu, chai nước, chảo, bánh, mũ, khăn và bập bênh. swing_set là xích đu, không thay thế bập bênh.
+50. bounce/render/blender_render.py, phần _hand_item, mặc định cho điện thoại màn xanh nhạt hướng về người cầm. Xoay mặt máy về ống kính khi khoe và ghép ảnh Studio theo bốn góc. Giữ mặt nạ tay che tự nhiên. Cảnh 13 quay sau lưng có chủ đích, chủ thể cần rõ là điện thoại sau hông Tí và hai khuôn mặt ở xa.
+51. bounce/tools/plan_story.py mô tả một bối cảnh cho mỗi nhịp. Dựng hai lượt cùng mốc thời gian cho cảnh 05–11 rồi ghép ngang với vạch trắng giữa. Căn máy riêng theo khung gần vuông. Không kéo dẹt hai video dọc hoặc để tự cắt lệch giữa hai nửa.
+52. Engine thường căn hành động theo từ đọc, chữ Fredoka Bold từng từ. Tập này chọn kể bằng hành động, POV, màn hình và âm thanh. Dùng mốc giây cố định, không thêm giọng kể hay chữ nhảy từng từ. Nút đăng ký chỉ ở đoạn chờ 99% như tham chiếu.
+53. Mặc định trong bounce/tools/plan_story.py là 24 fps. Các số F trong bản này dùng thước đo MP4 gốc 30 fps. Đề xuất giữ đầu ra 30 fps để khớp 1.004 khung. Cần đặt cùng tốc độ cho cả hai lượt, căn lại tiếp xúc và kết xuất theo giây, không chép số khung 30 vào dự án 24 fps.
+54. Quy trình sau khi duyệt · Khóa nội dung và mốc, chuẩn bị tài nguyên, kiểm bố cục, xem thử từng nửa, ghép thử, kiểm ảnh Studio và tiếng, xuất cuối, kiểm lại MP4. Chỉ sửa kỹ thuật. Nếu buộc phải đổi nội dung đã duyệt, hỏi trước.
+
+CÂU HỎI DUYỆT
+Bạn chốt sáu thử thách và ba nhân vật có sẵn Jax, Zoe, Theo theo bản 02 này chưa?
