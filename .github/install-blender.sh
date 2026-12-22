@@ -22,7 +22,8 @@ fi
 
 tar -xJf "$archive" -C "$RUNNER_TEMP"
 printf '%s\n' "$RUNNER_TEMP/blender-${version}-linux-x64" >> "$GITHUB_PATH"
-if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-  sudo apt-get update -qq
-  sudo apt-get install -y ffmpeg
-fi
+# Install wheels for Blender's bundled Python and use the static FFmpeg binary.
+blender_python="$RUNNER_TEMP/blender-${version}-linux-x64/4.3/python/bin/python3.11"
+"$blender_python" -m ensurepip
+"$blender_python" -m pip install --disable-pip-version-check --only-binary=:all: \
+  --target vendor 'Pillow==11.3.0' 'imageio-ffmpeg==0.6.0'
