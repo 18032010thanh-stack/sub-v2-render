@@ -4,6 +4,8 @@ from pathlib import Path
 import argparse
 import json
 import os
+import re
+import shutil
 import subprocess
 
 os.environ["V2_WIDTH"] = "540"
@@ -133,7 +135,11 @@ def main():
         return
     assert sum(1 for _ in FRAMES.rglob("*.png")) == 1515
     target = OUTPUT / "Sub-V2-Preview-Video.mp4"
-    args = ["ffmpeg","-hide_banner","-nostdin","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24",
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        from imageio_ffmpeg import get_ffmpeg_exe
+        ffmpeg = get_ffmpeg_exe()
+    args = [ffmpeg,"-hide_banner","-nostdin","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24",
             "-s",f"{W}x{H}","-r","30","-i","-","-an","-c:v","libx264","-preset","fast",
             "-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(target)]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
@@ -144,10 +150,17 @@ def main():
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("FFmpeg preview encoding failed")
-    report = subprocess.check_output(["ffprobe","-v","error","-count_frames","-show_streams","-of","json",str(target)])
-    steam, = json.loads(report)["streams"]
-    assert (steam["width"],steam["height"],steam["nb_read_frames"],steam["r_frame_rate"]) == (W,H,"1004","30/1")
-    (OUTPUT / "probe.json").write_bytes(report)
+    decoded = subprocess.run(
+        [ffmpeg, "-nostdin", "-hide_banner", "-xerror", "-progress", "pipe:1",
+         "-i", str(target), "-map", "0:v:0", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    decoded_counts = re.findall(r"^frame=([0-9]+)$", decoded.stdout, re.MULTILINE)
+    assert decoded_counts and int(decoded_counts[-1]) == CUTS[-1], decoded.stdout
+    stream = next(line for line in decoded.stderr.splitlines() if "Video: h264" in line)
+    assert f"{W}x{H}" in stream and "30 fps" in stream, stream
+    report = {"width": W, "height": H, "fps": 30, "decoded_frames": int(decoded_counts[-1])}
+    (OUTPUT / "probe.json").write_text(json.dumps(report, indent=2) + "\n")
     assert all(subscriber_count(f) < subscriber_count(f+1) for f in range(876,928))
     for f in (0, 662, 676, 876, 888, 928):
         n = next(n for n in range(1,19) if f < CUTS[n])

@@ -38,7 +38,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           LP_NUM_THREADS: "3"
         run: |
-          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- 0 928 --probe
+          xvfb-run -a blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- 0 928 --probe
           PYTHONPATH=vendor-review python3 review_assemble.py --probe
           PYTHONPATH=vendor-review python3 - <<'PY'
           from PIL import Image
@@ -96,7 +96,7 @@ jobs:
           LAST_FRAME: ${{ matrix.last }}
         run: |
           cp build/review-proof/waffle-thumbnail.png build/snap/pancake.png
-          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- "$FIRST_FRAME" "$LAST_FRAME"
+          xvfb-run -a blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- "$FIRST_FRAME" "$LAST_FRAME"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: subv2-preview-frames-${{ matrix.first }}
@@ -119,7 +119,7 @@ jobs:
           merge-multiple: true
           path: build/review_frames/
       - name: Install Python graphics
-        run: python3 -m pip install --target vendor 'Pillow==11.3.0' 'numpy==2.2.6'
+        run: python3 -m pip install --target vendor 'Pillow==11.3.0' 'numpy==2.2.6' 'imageio-ffmpeg==0.6.0'
       - name: Encode and verify preview
         run: PYTHONPATH=vendor python3 review_assemble.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
