@@ -43,7 +43,6 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 20
       matrix:
         include: ${{ fromJSON(needs.check.outputs.ranges) }}
     steps:
