@@ -8,12 +8,12 @@ TITLES = (
     "Show_off",
     "Comparison",
     "Decision",
-    "Lemon",
-    "Ping_pong",
-    "Magic",
-    "Stack",
-    "Flip_47",
-    "Pancake",
+    "Sour_candy",
+    "Funnel_shot",
+    "Coin_through_cup",
+    "Two_color_stack",
+    "Coaster_flip",
+    "Waffle_relay",
     "Upload",
     "Small_gains",
     "Hidden",
@@ -27,7 +27,11 @@ TAKES = [(n, l) for n in range(1, 19) for l in (("TOP", "BOTTOM") if 5 <= n <= 1
 
 
 def take_name(n, l):
-    return f"{n:02}_{TITLES[n-1]}_{l}"
+    if l == "TOP" and 5 <= n <= 10:
+        title = ("Lemon", "Ping_pong", "Magic", "Stack", "Flip_47", "Pancake")[n - 5]
+    else:
+        title = TITLES[n - 1]
+    return f"{n:02}_{title}_{l}"
 
 
 def schedule(n):
@@ -43,17 +47,44 @@ def frames(t, *pairs):
     return np.asarray(pairs[-1][1], float)
 
 
-def hallway_extras(t, far=False):
-    for i, name in enumerate(["ben", "mia", "kai"]):
-        s = 1 if i % 2 else -1
-        character(
-            name,
-            T(s * (4.07 + 0.21 * i), 0.048 * abs(sin(11 * t + i)), -12 - i * 3 - (4 if far else 0) + t * 0.94)
-            @ Y(-s * 0.55),
-            t + i,
-            turn=0.12 * sin(t * 4),
-            stride=0.46 * sin(11 * t + i),
-        )
+@static
+def storefront():
+    B(0, -0.13, 0, 70, 0.26, 52, "434e60", fx=7)
+    B(0, 0.024, -6.8, 42, 0.13, 10.0, "8997a5", fx=6)
+    B(0, 0.14, -1.6, 42, 0.24, 0.31, "b0b3b4")
+    B(0, 5.8, -4.9, 31, 12, 0.9, "ad674e", fx=8)
+    B(0, 3.25, -4.28, 10.2, 7.0, 0.32, "233849")
+    for i in range(30):
+        B(0, 0.28 + i * 0.221, -4.04, 9.55, 0.164, 0.13, "567080" if i % 2 else "6c8592")
+    for x in (-5.25, 5.25):
+        B(x, 3.4, -3.99, 0.65, 7.4, 0.50, "d3bb9c")
+    for x in (-8.05, 8.05):
+        B(x, 3.9, -4.02, 4.9, 5.1, 0.3, "264d61")
+        B(x, 4.0, -3.82, 0.16, 4.85, 0.12, "e9c8a0")
+        B(x, 4.28, -3.82, 4.75, 0.13, 0.12, "e9c8a0")
+    B(0, 6.51, -3.54, 11.6, 0.25, 1.32, "173a49")
+    for j in range(22):
+        box(T((j - 10.5) * 0.54, 6.84, -3.37) @ X(0.29), (0, 0, 0),
+            (0.55, 0.21, 1.49), ("f2bc85", "bb554a")[j % 2])
+    for x in (-4.5, 4.5):
+        B(x, 5.91, -3.73, 0.46, 0.36, 0.22, "ffe4b1", fx=1)
+    for x in (-5.95, 5.95):
+        cyl(I, (x, 0.71, -1.28), 0.17, 1.40, "dfa646")
+        cyl(I, (x, 0.91, -1.28), 0.175, 0.12, "242d3d")
+
+
+def opening(t, u):
+    # All three faces are visible from the first frame.
+    hero_show(T(0.15, 0, 1.06), t, "jax", 2.37 - 0.37 * smooth(0.64, 1.46, t),
+              "sad", 0.05 + 0.28 * smooth(0.61, 1.42, t), -0.20 + 0.28 * u)
+    for who, side, delay in (("zoe", -1, 0.0), ("theo", 1, 0.16)):
+        chuckle = (0.5 + 0.5 * sin((t-delay) * 15)) * (1 - 0.30 * u)
+        m = T(side * (2.90 - 0.23 * pop(t, 0.34 + delay)), 0.075 * chuckle, -0.65) @ Y(-side * 0.23)
+        character(who, m, t, "happy" if chuckle > 0.58 else "grin",
+                  -0.10 + 0.19 * chuckle, -side * 0.21, side * 0.14 * chuckle,
+                  [(-0.68, 3.48, 1.49), (0.68, 3.07, 1.37)],
+                  lean=0.08 + 0.12 * chuckle)
+    return draw((0.17 - 0.30 * u, 3.74, 15.45 - 0.61 * u), (0, 2.99, 0.08), 49)
 
 
 def up_phone(who, m, t, label, side, amount=1, face="grin", shout=False, fall=None, stride=0, nod=0):
@@ -136,28 +167,12 @@ def hidden(t, label, close):
 
 
 def full(n, f, t, u):
-    hallway()
-    if n in (1, 2, 3, 4, 12, 18):
-        hallway_extras(t)
+    if n <= 4:
+        storefront()
+    else:
+        hallway()
     if n == 1:
-        k = 1 - (1 - sat(t / 0.623)) ** 2
-        m = T(
-            0.27 * (1 - k),
-            (0.2 * abs(sin(t * 10)) - 0.17 * sin(sat(t / 0.51) * pi)) * (1 - k),
-            -2.76 * (1 - k),
-        )
-        y = 1.95 + 0.401 * pop(t, 0, "rarm")
-        hero_show(
-            m,
-            t,
-            "jax",
-            y,
-            "sad",
-            0.07 + 0.18 * smooth(0.51, 0.97, t) - 0.206 * smooth(1.1, 1.41, t),
-            0.54 * pop(t, 1.26, "head"),
-            0.47 * sin(10 * t) * (1 - k),
-        )
-        return draw((0.19 - 0.26 * u, 3.45, 7.83 - 0.31 * sin(pi * u)), (0, 3.02 + 0.38 * u, 0.24), 49)
+        return opening(t, u)
     if n in (2, 12, 17):
         pair(t, n == 12, n == 17)
         zoom = (1.55 if n != 17 else 0.84) * (1 - exp(-t * 4.6))
@@ -219,7 +234,7 @@ def full(n, f, t, u):
         k = 1 - (1 - sat(t / 0.242)) ** 3
         y = 3.33 + 0.24 * pop(t, 0.01)
         character("jax", T(1.03, 0, -0.05), t, "grin", -0.03, -0.22, 0, [(-0.99, y - 0.75, 1.54), None])
-        phone(T(-0.329, y, 1.78) @ Y(0.572 * (1 - k)) @ Z(-0.137 * (1 - k)), "jax2", 1.52)
+        phone(T(-0.329, y, 1.78) @ Y(0.572 * (1 - k)) @ Z(-0.137 * (1 - k)), "live", 1.52)
         return draw((-0.41 + 0.414 * k, 3.87, 8.26 - 1.13 * k - 0.13 * u), (-0.15, 3.565, 1.5), 49)
     for i, (who, s) in enumerate([("zoe", -1), ("theo", 1)]):
         p = t * 21 + i * pi
@@ -462,12 +477,21 @@ def sign(m, w, h, label):
     box(m, (0, -h * 0.61, -0.18), (0.222, h * 0.341, 0.24), ink, 0.048)
 
 
+def waffle(m, size):
+    m = m @ scale(size)
+    box(m, (0, 0, 0), (1.43, .19, 1.37), "b86a35", .13)
+    box(m, (0, .08, 0), (1.35, .11, 1.29), "ebac5d", .10)
+    for j in range(5):
+        for k in range(5):
+            box(m, ((j - 2) * .232, .138, (k - 2) * .222), (.16, .014, .15), "bb713b", .014)
+
+
 def bottom(n, f, t, u):
     if n == 11:
         studio("home")
         # reverse over-shoulder camera: front of laptop faces lens, actor looks at it
         B(-0.65, 3.996, 1.357, 4.67, 2.734, 0.193, ink, 0.09)
-        screen(T(-0.65, 3.996, 1.462), 4.48, 2.512, "uploaded" if f >= 663 else "upload")
+        screen(T(-0.65, 3.996, 1.462), 4.48, 2.512, "uploaded" if f >= 676 else "upload")
         B(-0.65, 2.634, 2.193, 4.719, 0.135, 1.824, "c5c9d8", 0.05)
         B(-0.65, 2.71, 2.148, 3.96, 0.045, 1.08, "263046")
         for j in range(4):
@@ -494,168 +518,125 @@ def bottom(n, f, t, u):
     dx = 0
     lean = 0
     if n == 5:
-        q = smooth(0.268, 0.701, t)
-        r = pop(t, 0.846, "head")
-        p = mix((-0.931, 3.436, 1.51), (-0.124, 4.242, 0.866), q - 0.76 * smooth(1.019, 1.64, t))
-        lemon(T(*p) @ Z(-0.38 + q * 0.398))
-        face = "smug" if t < 0.557 else "talk" if t < 0.81 else "cry"
-        nod = 0.096 - 0.39 * r + 0.26 * pop(t, 1.485)
-        tilt = 0.187 * r * sin(t * 14)
-        h = smooth(1.307, 2.17, t)
-        mug = mix((1.936, 2.55, 1.52), (0.59, 3.668, 0.87), h)
-        cup(T(*mug) @ Z(0.55 * h), "34bfdf")
-        a = [p + [-0.349, -0.142, -0.231], mug + [0.238, 0.34, -0.23]]
-        for j in range(3):
-            orb(I, (-1.74 - 0.55 * j, 2.9, 2.11 - 0.405 * j), (0.74, 0.688, 0.776), "ffce09")
-    if n == 6:
-        cam = (2.32 - 0.766 * u, 4.731, 10.01)
-        aim = (0.09, 3.439, 0.86)
-        angle = 43
-        dx = -1.166
-        turn = 0.49
-        nod = 0.147
-        cup(T(2.19, 2.55, 1.774))
-        for i in range(12):
-            orb(I, (-3.05 + 0.47 * i, 0.175, 3.803 + 1.107 * abs(sin(4 * i))), 0.345, "ffac32")
-        for i in [0, 1, 2]:
-            orb(I, (-2.48 + i * 0.472, 2.726, 2.591 - 0.28 * cos(i * 5)), 0.339, "ffb527")
-        k = t if t < 1.11 else t - 1.11
-        win = t >= 1.11
-        a[1] = frames(
-            k,
-            (0, (1.47, 3.42, 1.01)),
-            (0.193, (1.31, 4.21, 0.67)),
-            (0.33, (2.024, 3.01, 1.04)),
-            (0.755, (2.019, 3.47, 1.17)),
-            (1, (1.38, 3.143, 0.926)),
-        )
-        end = 2.19 if win else 1.731
-        bouncex = 1.19 if win else 0.69
-        if k < 0.266:
-            p = np.array(a[1]) + [dx + 0.31, 0.16, 0.228]
-        elif k < 0.491:
-            b = sat((k - 0.266) / 0.225)
-            p = mix((1.008, 3.79, 1.403), (bouncex, 2.724, 1.551), b)
-            p[1] += 0.613 * b * (1 - b)
-        else:
-            b = (k - 0.491) / 0.383
-            p = mix((bouncex, 2.724, 1.551), (end, 3.576, 1.774), b)
-            p[1] += 4.62 * b * (1 - b)
-            if b >= 1 and not win:
-                p = V(end - 2 * (b - 1), 3.576 + (b - 1) * 0.92 - 2.64 * (b - 1) ** 2, 1.774)
-        if not win or k < 0.929:
-            orb(I, p, 0.35, "ff9c1b")
-        face = "worried" if 0.872 < t < 1.268 else "grin" if t > 2.014 else "angry"
-        if t > 2.014:
-            a[0] = (-1.73, 4.796, 0.61)
-    if n == 7:
-        hat = T(0, 2.55, 1.653)
-        cyl(hat, (0, 0.43, 0), 0.718, 0.86, "211933")
-        cyl(hat, (0, 0.695, 0), 0.733, 0.177, "e04f40")
-        cyl(hat, (0, 0.882, 0), 0.994, 0.117, ink)
-        cyl(hat, (0, 0.948, 0), 0.644, 0.023, "090614")
-        c = smooth(0.462, 0.75, t)
-        fly = smooth(0.943, 1.33, t)
-        if t < 0.495:
-            p = frames(t, (0, (-0.83, 4.08, 1.52)), (0.25, (0, 4.063, 1.62)), (0.49, (0, 3.179, 1.64)))
-            cookie(T(*p) @ X(pi * 0.5))
-        a = [(-0.75, 3.8 - 0.69 * c, 1.44), (1.02 + fly, 4.151 - 0.576 * c + 0.83 * fly, 1.43)]
-        if 0.29 < t < 1.41:
-            m = T(2.72 * (1 - c) + fly * 4.85, 3.57 + fly * 1.5, 1.715) @ Z(fly * 0.75)
-            box(m, (0, 0, 0), (2.31, 0.116, 1.96), "f62d71", 0.046)
-            for i in range(8):
-                box(
-                    m,
-                    (-1.025 + 0.29 * i, -0.391 + 0.094 * sin(i * 4), 0.914),
-                    (0.305, 0.821, 0.119),
-                    "e53465" if i % 2 else "ff4b80",
-                    0.039,
-                )
-        nod = 0.11 + 0.477 * pop(t, 1.332, "head") - 0.387 * pop(t, 1.956, "head")
-        face = "smile" if t < 1.71 else "shock"
-        if t >= 1.235:
-            v = sat((t - 1.498) / 0.394)
-            cookie(T(-0.334, 5.491 - 0.613 * v * v, 0.226 + 0.692 * v) @ X(1.46 * v) @ Z(-0.34 * v))
-    if n == 8:
-        cam = (0.254 - 0.51 * u, 4.203, 11.17)
-        aim = (0.41, 3.527, 1.26)
-        elapsed = max(0, min(186, round((t - 0.232) * 100)))
-        sign(T(3.058, 3.392, 1.323) @ Y(-0.137), 1.975, 1.022, "time" + str(elapsed))
+        # A timed sour candy face challenge at the original kitchen bench.
+        timer = max(0, 2 - int(max(0, t - 0.42) / 0.61))
+        sign(T(2.47, 3.57, 1.67), 1.58, 1.04, "sour" + str(timer))
+        q = smooth(0.15, 0.62, t)
+        candy = mix((-1.03, 2.98, 1.61), (-0.037, 4.226, 0.953), q)
+        if t < 0.64:
+            box(T(*candy) @ Z(-0.32 + 0.65 * q), (0, 0, 0), (0.52, 0.32, 0.43), "93df35", 0.15)
+        cyl(I, (-1.94, 2.62, 1.80), 0.73, 0.12, "d99cf2")
+        for j in range(5):
+            box(T(-1.94 + 0.43 * sin(j * 2), 2.75, 1.8 + 0.44 * cos(j * 2)) @ Y(j),
+                (0, 0, 0), (0.34, 0.21, 0.31), ("aeee4c", "dcfa84")[j % 2], 0.1)
+        wince = smooth(1.62, 1.74, t)
+        a = [candy + [-0.28, -0.2, -0.14] if t < 0.66 else
+             (-1.28 + 0.55 * wince, 2.94 + 1.15 * wince, 0.95),
+             (1.25 - 0.55 * wince, 2.91 + 1.18 * wince, 0.94)]
+        face = "smug" if t < 0.63 else "neutral" if t < 1.65 else "cry"
+        nod = -0.34 * pop(t, 1.68, "head")
+        tilt = 0.22 * wince * sin(t * 19)
+    elif n == 6:
+        # Bank a ping-pong ball off the slanted board and into a funnel.
+        cam = (1.58 - 0.45 * u, 4.79, 10.28)
+        aim = (0.05, 3.28, 1.15)
+        dx = -1.32
+        box(T(0.3, 2.98, 1.91) @ Z(0.35), (0, 0, 0), (1.63, 0.15, 1.83), "168d94", 0.08)
+        box(I, (0.30, 2.70, 1.87), (0.38, 0.34, 0.86), "126572", 0.04)
+        for j in range(8):
+            ring(T(2.22, 2.76 + j * 0.11, 1.71), (0, 0, 0),
+                 0.26 + 0.065 * j, 0.10, "ff7563", n=20, th=0.095)
+        cyl(I, (2.22, 2.57, 1.71), 0.62, 0.13, "614270")
+        k = t % 1.12
+        win = t > 1.12
+        ball = frames(k, (0.0, (-1.31, 3.47, 1.6)), (.22, (-0.77, 3.88, 1.68)),
+                      (.41, (0.35, 3.20, 1.86)), (.62, (1.33, 4.18, 1.76)),
+                      (.84, (2.22 if win else 2.89, 3.59, 1.71)),
+                      (1.0, (2.22 if win else 3.35, 2.78, 1.71)))
+        if not win or k < 0.94:
+            orb(I, ball, 0.40, "fff2c9")
+        a[1] = (1.26 + .59 * pop(k, .20), 3.17 + .77 * pop(k, .20), 1.28)
+        if t > 2.11:
+            a[0] = (-1.08, 4.56, 0.89)
+        face = "grin" if t > 2.05 else "worried"
+    elif n == 7:
+        # The first coin misses; the next appears through the clear cup.
+        cam = (0.55 - 0.74 * u, 4.68, 9.68)
+        aim = (0, 3.30, 1.55)
+        cx, cz = 0.35, 1.94
+        cyl(I, (cx, 2.64, cz), 0.85, 0.12, "954eff")
+        cyl(I, (cx, 2.71, cz), 0.66, 0.055, "ede3ff")
+        for y, radius in [(2.79, 0.50), (3.54, 0.64)]:
+            ring(T(cx, y, cz), (0, 0, 0), radius, .07, "a7dff9", th=.055, n=24)
+        for j in range(8):
+            a0 = j * pi / 4
+            stick(I, (cx + .5*cos(a0), 2.79, cz + .5*sin(a0)),
+                  (cx + .64*cos(a0), 3.54, cz + .64*sin(a0)), .019, "8bc9ec")
+        coin = frames(t, (0, (-1.29, 3.93, 2.04)), (.27, (.17, 3.86, 2.09)),
+                      (.61, (-.54, 2.78, 2.12)), (.94, (-.62, 3.60, 2.12)),
+                      (1.25, (.35, 3.91, 2.06)), (1.51, (.35, 3.52, 2.03)),
+                      (1.70, (.35, 2.82, 2.03)))
+        cyl(T(*coin) @ X(1.22 + t * 1.7), (0, 0, 0), .235, .094, "ffcc55")
+        a = [(coin[0] - .36, coin[1] + .21, coin[2] - .21), (1.12, 3.20, 1.38)]
+        face = "shock" if .48 < t < .8 else "smile" if t > 1.68 else "talk"
+        nod = .14 + .33 * pop(t, 1.70, "head")
+    elif n == 8:
+        # Follow the two-colour pattern, recover a falling cup, then collect the stack.
+        cam = (0.18 - 0.30 * u, 4.46, 10.54)
+        aim = (0.15, 3.26, 1.52)
+        sign(T(2.80, 3.62, 1.20), 1.72, 1.10, "pattern")
         a = [(-1.43, 2.915, 1.377), (1.52, 2.768, 1.38)]
+        dx = .35
         for j in range(6):
-            target = [(-0.84, 0), (0, 0), (0.84, 0), (-0.42, 1), (0.42, 1), (0, 2)][j]
-            s = -1 if j % 2 == 0 else 1
-            b = smooth(0.241 + 0.221 * j, 0.536 + 0.221 * j, t)
-            p = mix(
-                (s * 1.655, 2.571 + 0.146 * (2 - j // 2), 1.67),
-                (target[0] - 0.654, 2.571 + 0.761 * target[1], 1.709),
-                b,
-            )
-            p[1] += 0.531 * sin(pi * b)
-            w = (
-                0.292 * sin(23 * (t - 1.64)) * max(0, 1 - sat((t - 1.64) / 0.353))
-                if t > 1.64 and j == 5
-                else 0
-            )
-            cup(T(*p) @ Z(w), [teal, "ff6634", blue][j % 3], 0.874)
-            if 0 < b < 1:
-                a[int(s > 0)] = p + [0.282 * s, 0.412, -0.401]
-        if 1.585 < t < 1.966:
-            a[1] = (0.327, 4.274, 1.442)
-        elif t > 1.96:
-            a[1] = (1.429, 2.625, 1.48)
-        face = "grin" if t >= 2.092 else "worried" if t > 1.636 else "angry"
-        dx = 0.44
-        turn = 0.431 * smooth(2.017, 2.176, t)
-    if n == 9:
-        cam = (-0.904 + 0.81 * u, 3.747, 10.416 - 0.334 * u)
-        aim = (0.32, 3.652, 1.165)
-        angle = 45
-        sign(T(2.45, 3.55, 1.47) @ Y(-0.182), 1.483, 1.336, "try")
-        bottle(T(-2.479, 2.91, 2.178) @ Z(1.57))
-        bottle(T(2.81, 2.916, 2.533) @ Z(-1.57))
-        k = sat((t - 0.59) / 0.846)
-        b = pop(t, 1.551, "rarm")
-        px = -1.19 + 0.75 * k
-        py = 3.354 + 0.513 * sin(t * 5.322) if t < 0.59 else 3.353 + 1.622 * 4 * k * (1 - k)
-        theta = -2 * pi * k + 0.186 * sin(max(0, t - 1.436) * 32) * exp(-max(0, t - 1.436) * 8)
-        bottle(T(px, py, 1.719) @ Z(theta) @ T(0, -0.79, 0))
-        a = [
-            (-1.418, py if t < 0.608 else 3.382 + b * 1.494, 1.283 - b * 0.81),
-            (1.443, 2.811 + b * 2.108, 1.217 - b * 0.93),
-        ]
-        turn = -0.187 + 0.251 * k
-        nod = 0.104 - 0.31 * sin(k * pi)
-        face = "happy" if t > 1.497 else "angry"
-    if n == 10:
-        cam = (0.24 - 0.194 * u, 4.263, 10.04)
-        aim = (0, 3.928, 1.18)
-        angle = 44
-        q = pop(t, 0.566, "rarm") - 0.73 * pop(t, 1.119, "rarm")
-        grip = T(-1.286, 3.068 + 0.55 * q, 1.451) @ Z(0.25 * q)
-        box(grip, (0, 0, 0), (0.772, 0.813, 0.882), "e64234", 0.246)
-        orb(grip, (0.293, 0.224, 0.21), (0.399, 0.41, 0.395), "e64234")
-        box(grip, (0, -0.24, -0.346), (0.811, 0.252, 0.337), white, 0.1)
-        a = [point(grip), (0.925, 3.02 + q * 0.74, 1.217)]
-        pan = grip @ T(1.317, 0, 0.283)
-        box(pan, (-0.997, 0, 0), (1.41, 0.167, 0.262), ink, 0.074)
-        cyl(pan, (0, 0, 0), 0.965, 0.198, "3d4252")
-        cyl(pan, (0, 0.103, 0), 0.895, 0.037, ink)
-        k = sat((t - 0.67) / 1.743)
-        loc = point(pan, 0, 0.221, 0)
-        if t > 0.67:
-            loc = mix((-0.06, 4.155, 1.734), np.asarray(cam) + [0, -0.034, -0.54], k**2.14)
-            loc[1] += 1.205 * sin(2 * pi * min(k, 0.5)) + 0.188 * sin(k * pi)
-            loc[0] -= 1.21 * sin(pi * k)
-        pancake = T(*loc) @ X((pi * 2.5) * smooth(0, 0.84, k)) @ Y(0.26 * k)
-        cyl(pancake, (0, 0, 0), 0.769, 0.161, "ad5522")
-        cyl(pancake, (0, 0.076, 0), 0.748, 0.052, "ffbc55")
-        cyl(pancake, (0, 0.108, 0), 0.569, 0.028, "df7f2c")
-        box(pancake, (0.066, 0.15, 0.029), (0.414, 0.075, 0.346), "ffe072", 0.032)
-        face = "shock" if t > 0.798 else "smile"
-        turn = -0.214 * sin(k * pi)
-        nod = -0.29 * sin(k * pi)
-        dx = 0.336 * smooth(0.44, 1, t)
+            side = -1 if j % 2 == 0 else 1
+            put = smooth(.12 + .13*j, .47 + .16*j, t)
+            collect = smooth(1.70 + .07*(5-j), 2.02 + .065*(5-j), t)
+            p = mix((side*1.64, 2.58 + .18*(2-j//2), 1.6),
+                    (-1.70 + .68*j, 2.58, 1.85), put)
+            p = mix(p, (1.28, 2.58 + .16*j, 1.75), collect)
+            wobble = sin(pi * smooth(1.03, 1.59, t)) if j == 4 else 0
+            p += [0.41*wobble, .59*sin(pi*put) + .54*sin(pi*collect), .02]
+            cup(T(*p) @ Z(-.93 * wobble), ("fd6860", "52d3de")[j % 2], .68)
+            if 0 < put < 1 or 0 < collect < 1 or wobble > .20:
+                a[int(side > 0)] = p + [.38*side, .34, -.37]
+        face = "grin" if t > 2.27 else "shock" if 1.09 < t < 1.57 else "angry"
+    elif n == 9:
+        cam = (-0.69 + 0.61*u, 4.06, 10.43)
+        aim = (0.13, 3.53, 1.47)
+        target = T(.66, 2.62, 1.79)
+        cyl(target, (0, 0, 0), .80, .16, "df6453")
+        cyl(target, (0, .09, 0), .61, .05, "ffe084")
+        sign(T(2.49, 3.44, 1.34), 1.70, 1.03, "landing")
+        k = sat((t - .48) / .94)
+        theta = -2*pi*k + .39*sin(max(0,t-1.42)*25)*exp(-max(0,t-1.42)*6)
+        p = V(-1.06 + 1.72*k, 3.47 + 2.15*4*k*(1-k) + .065*k, 1.79)
+        bottle(T(*p) @ Z(theta) @ T(0, -.79, 0))
+        cheers = pop(t, 1.79, "rarm")
+        a = [(-1.31, p[1] if t < .48 else 3.08+1.38*cheers, 1.19),
+             (1.31, 2.94+1.46*cheers, 1.19)]
+        nod = .10 - .24*sin(pi*k)
+        face = "happy" if t > 1.75 else "worried"
+    elif n == 10:
+        cam = (.43 - .42*u, 4.28, 10.13)
+        aim = (0, 3.71, 1.42)
+        angle = 43
+        for x in (-1.42, 1.37):
+            cyl(I, (x, 2.64, 1.86), 1.06, .13, "eff8fb")
+            ring(T(x, 2.72, 1.86), (0,0,0), .94, .06, "a1cde2", th=.09, n=24)
+        hand = frames(t, (0, (-1.24, 3.02, 1.46)), (.44, (-1.06, 3.37, 1.48)),
+                      (.92, (.40, 3.20, 1.42)), (1.40, (1.06, 3.37, 1.46)),
+                      (1.88, (.64, 3.42, 1.51)))
+        spatula = T(*hand) @ Z(.42 * sin(t * 3.7))
+        box(spatula, (.45, 0, 0), (1.20,.13,.15), "414e6d", .05)
+        box(spatula, (1.07, .015, .11), (.69,.10,.67), "778a9b", .08)
+        a = [(-1.31, 2.77, .94), hand]
+        waffle(T(*frames(t, (0, (-1.42, 2.78, 1.86)), (.43, (-.99, 3.60, 1.82)),
+                        (.91, (1.35, 2.80, 1.86)))), .78)
+        fly = smooth(1.62, 2.44, t)
+        position = mix((1.31, 2.85, 1.88), np.asarray(cam) + [0, -.08, -.34], fly)
+        position[1] += .76 * sin(pi*fly)
+        waffle(T(*position) @ X(1.47 * fly) @ Z(.35 * sin(pi * fly)), 1.18)
+        face = "shock" if t > 1.77 else "smile"
     character("jax", T(dx, 0, 0), t, face, nod, turn, tilt, a, lean=lean)
     camera(-1.61 if n in (6, 7, 8, 9) else 1.56, 2.323, 3.839, "rec" + str(n), 0.058, 0.672)
     return draw(cam, aim, angle, 0.069, True)

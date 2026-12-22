@@ -1,0 +1,119 @@
+name: Sub-V2 motion preview
+
+on:
+  push:
+    branches: [review/sub-v2-six-challenges]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sub-v2-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-ubuntu-x64-4.3.2-4da1c956
+      - name: Install Blender and Python graphics
+        run: bash .github/install-blender.sh
+      - name: Render and compose review frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          LP_NUM_THREADS: "3"
+        run: |
+          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- 0 928 --probe
+          PYTHONPATH=vendor python3 review_assemble.py --probe
+          PYTHONPATH=vendor python3 - <<'PY'
+          from PIL import Image
+          with Image.open("build/review-output/proof-0634.jpg") as image:
+              image.crop((0, 487, 540, 960)).save("build/review-output/waffle-thumbnail.png")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: subv2-preview-proof
+          path: build/review-output/
+          if-no-files-found: error
+          retention-days: 4
+
+  frames:
+    needs: proof
+    name: Preview frames ${{ matrix.first }}–${{ matrix.last }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 0, last: 131}
+          - {first: 132, last: 268}
+          - {first: 269, last: 380}
+          - {first: 381, last: 491}
+          - {first: 492, last: 602}
+          - {first: 603, last: 704}
+          - {first: 705, last: 875}
+          - {first: 876, last: 1003}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-ubuntu-x64-4.3.2-4da1c956
+      - name: Install Blender and Python graphics
+        run: bash .github/install-blender.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: subv2-preview-proof
+          path: build/review-proof
+      - name: Render Blender Workbench frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          LP_NUM_THREADS: "3"
+          FIRST_FRAME: ${{ matrix.first }}
+          LAST_FRAME: ${{ matrix.last }}
+        run: |
+          cp build/review-proof/waffle-thumbnail.png build/snap/pancake.png
+          blender -b --disable-autoexec --factory-startup --python-exit-code 1 -P review_render.py -- "$FIRST_FRAME" "$LAST_FRAME"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: subv2-preview-frames-${{ matrix.first }}
+          path: build/review_frames/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  assemble:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: subv2-preview-frames-*
+          merge-multiple: true
+          path: build/review_frames/
+      - name: Install Python graphics
+        run: python3 -m pip install --target vendor 'Pillow==11.3.0' 'numpy==2.2.6'
+      - name: Encode and verify preview
+        run: PYTHONPATH=vendor python3 review_assemble.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: subv2-motion-preview
+          path: build/review-output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
