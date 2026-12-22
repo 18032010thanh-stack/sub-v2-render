@@ -11,9 +11,9 @@ verify() {
 }
 
 if ! verify 2>/dev/null; then
-  for base_url in https://download.blender.org https://mirrors.ocf.berkeley.edu/blender; do
-    if curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 \
-      --max-time 180 "$base_url/release/Blender4.3/$package" -o "$archive" && verify; then
+  for base_url in https://mirrors.ocf.berkeley.edu/blender https://download.blender.org; do
+    if curl --fail --silent --show-error --location --retry 1 --retry-max-time 90 --connect-timeout 15 \
+      --max-time 90 "$base_url/release/Blender4.3/$package" -o "$archive" && verify; then
       break
     fi
   done
